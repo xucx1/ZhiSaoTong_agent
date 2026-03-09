@@ -7,7 +7,6 @@
 """
 import os, hashlib
 
-from onnxruntime.transformers.shape_infer_helper import file_path
 from langchain_core.documents import Document
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from utils.logger_handler import logger
@@ -64,4 +63,4 @@ def pdf_loader(filepath: str, pwd=None) -> list[Document]:
 
 
 def txt_loader(filepath: str) -> list[Document]:
-    return TextLoader(filepath).load()
+    return TextLoader(filepath, encoding="utf-8").load()
